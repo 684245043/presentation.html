@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Pitch: YZF-R3 vs Dormitory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap');
+        body { font-family: 'Kanit', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .chart-container { position: relative; width: 100%; max-width: 650px; margin-left: auto; margin-right: auto; height: 320px; max-height: 400px; }
+        .feature-card { transition: transform 0.3s ease, shadow 0.3s ease; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .gradient-bg { background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%); }
+        .timeline-dot { width: 16px; height: 16px; background-color: #F97316; border-radius: 50%; position: absolute; left: -8px; top: 0; }
+        @media (min-width: 768px) { .chart-container { height: 380px; } }
+    </style>
+</head>
+<body class="p-0 m-0">
+
+    <header class="gradient-bg text-white py-12 px-6 text-center shadow-xl mb-10">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">การตัดสินใจเชิงกลยุทธ์</h1>
+        <p class="text-xl md:text-2xl font-light opacity-90">เปลี่ยน "ค่าเช่าหอที่สูญเปล่า" เป็น "การลงทุนในสินทรัพย์และความรับผิดชอบ"</p>
+        <div class="mt-8 inline-block bg-white text-blue-800 px-6 py-2 rounded-full font-bold text-lg shadow-lg">
+            เสนอแด่คุณแม่ที่เคารพรัก
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+        
+        <section class="mb-16">
+            <div class="bg-white rounded-3xl shadow-lg p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-6 border-l-8 border-orange-500 pl-4">บทวิเคราะห์: ความคุ้มค่าทางการเงิน</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                    การพิจารณาในระยะยาวพบว่า การจ่ายค่าหอพักเป็นการใช้จ่ายแบบ "เงินกินเปล่า" (Sunk Cost) ที่ไม่ได้รับสิ่งใดกลับมาเมื่อเรียนจบ 
+                    ในขณะที่การเป็นเจ้าของ YZF-R3 คือการสร้างวินัยทางการเงินและคงเหลือมูลค่าสินทรัพย์ที่สามารถใช้ต่อยอดในอาชีพการงานได้ทันทีหลังจบการศึกษา
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="flex flex-col justify-center">
+                        <div class="bg-blue-50 rounded-2xl p-6 mb-6 border border-blue-100">
+                            <span class="text-blue-600 font-bold block mb-1">ยอดรวมจ่าย 2 ปีแรก (สนับสนุนโดยคุณแม่)</span>
+                            <div class="flex items-end gap-2">
+                                <span class="text-4xl font-bold text-blue-900">124,800</span>
+                                <span class="text-blue-700 pb-1">บาท</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">*คำนวณจากงวดผ่อน 3,700.- + ส่วนกลางและบำรุงรักษา</p>
+                        </div>
+                        <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+                            <span class="text-orange-600 font-bold block mb-1">ยอดรวมค่าหอพัก 2 ปีแรก (สูญเปล่า)</span>
+                            <div class="flex items-end gap-2">
+                                <span class="text-4xl font-bold text-orange-900">144,000</span>
+                                <span class="text-orange-700 pb-1">บาท</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">*คำนวณจากค่าเช่า 5,000.- + ค่าน้ำไฟเฉลี่ย 1,000.-</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="costComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4 uppercase tracking-tight">Yamaha YZF-R3 (2022 Edition)</h2>
+                <p class="text-xl text-gray-500">นวัตกรรมความปลอดภัยเหนือระดับ เพื่อการเดินทาง 44 กม. ทุกวันอย่างมั่นใจ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600">
+                    <div class="text-5xl mb-4 text-blue-600">⛨</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Dual Channel ABS</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        ระบบเบรกป้องกันล้อล็อกทั้งล้อหน้าและล้อหลัง ช่วยควบคุมรถได้ในสภาวะถนนลื่นหรือเหตุฉุกเฉิน 
+                        ให้ความปลอดภัยสูงกว่ารถมอเตอร์ไซค์ทั่วไปอย่างชัดเจน
+                    </p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600">
+                    <div class="text-5xl mb-4 text-blue-600">⚡</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Upside Down Forks</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        โช้คหน้าหัวกลับจาก KYB เพิ่มความเสถียรในการทรงตัว ซับแรงกระแทกจากผิวถนนได้ดีเยี่ยม 
+                        ทำให้การขับขี่ทางไกลไม่เหนื่อยล้าและควบคุมทิศทางได้แม่นยำ
+                    </p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600">
+                    <div class="text-5xl mb-4 text-blue-600">⚙</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Slipper Clutch</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        เทคโนโลยีจากสนามแข่งที่ช่วยลดแรงกระชากของล้อหลังขณะเปลี่ยนเกียร์ลงอย่างรวดเร็ว 
+                        ป้องกันรถเสียอาการ ช่วยให้การขับขี่สมูทและปลอดภัยสูงสุด
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-gray-900 rounded-3xl p-8 text-white overflow-hidden relative">
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-orange-400 mb-4">ทำไมต้องเครื่องยนต์ 321cc?</h3>
+                        <p class="opacity-80 leading-relaxed mb-6">
+                            กำลังเครื่องยนต์ที่พอดีช่วยให้การ "เร่งแซง" รถบรรทุกหรือรถช้าบนถนนใหญ่ทำได้อย่างรวดเร็วและปลอดภัย 
+                            ไม่ต้องรอรอบเหมือนรถขนาดเล็ก ลดเวลาที่ต้องอยู่ข้างรถใหญ่ซึ่งเป็นจุดบอดที่เป็นอันตราย
+                        </p>
+                        <div class="flex gap-4">
+                            <div class="text-center bg-gray-800 px-4 py-2 rounded-lg border border-gray-700">
+                                <span class="block text-2xl font-bold text-white">42</span>
+                                <span class="text-xs uppercase text-gray-400">แรงม้า</span>
+                            </div>
+                            <div class="text-center bg-gray-800 px-4 py-2 rounded-lg border border-gray-700">
+                                <span class="block text-2xl font-bold text-white">2</span>
+                                <span class="text-xs uppercase text-gray-400">สูบเรียง</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-xl p-4 h-64 flex items-center justify-center border-2 border-dashed border-gray-600">
+                        <div class="text-center">
+                            <span class="text-4xl">🏍️</span>
+                            <p class="text-gray-400 mt-2 text-sm italic">Design Inspiration: R-Series DNA<br>Air-Management Fairing 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-blue-900 mb-10 text-center">แผนภูมิความรับผิดชอบและการถือครอง</h2>
+            <div class="bg-white rounded-3xl shadow-lg p-8">
+                <div id="financialShiftChart" class="w-full h-96"></div>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <div class="relative pl-8 border-l-2 border-blue-100 py-4">
+                        <div class="timeline-dot"></div>
+                        <h4 class="font-bold text-blue-900 text-lg">ปีที่ 2 - 3: มุ่งมั่นกับการเรียน</h4>
+                        <p class="text-gray-600">คุณแม่สนับสนุนค่าผ่อนงวดคงที่ 3,700 บาท/เดือน เพื่อให้ลูกได้ทุ่มเทสมาธิให้กับการเรียนและรักษาเกรดเฉลี่ยอย่างเต็มที่ โดยยังไม่มีความจำเป็นต้องทำงานพาร์ทไทม์</p>
+                    </div>
+                    <div class="relative pl-8 border-l-2 border-blue-100 py-4">
+                        <div class="timeline-dot" style="background-color: #3B82F6;"></div>
+                        <h4 class="font-bold text-blue-900 text-lg">ปีที่ 4 เป็นต้นไป: ฝึกงานและเริ่มผ่อนด้วยตัวเอง</h4>
+                        <p class="text-gray-600">เมื่อเข้าสู่ช่วงฝึกงานในปีที่ 4 ลูกจะมีเบี้ยเลี้ยงและรายได้จากการทำงาน จึงเริ่มเก็บออมเงินและรับช่วงต่อในการผ่อนชำระ 100% ด้วยตัวเองทั้งหมดจนครบสัญญา</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto">
+            <div class="bg-blue-900 rounded-3xl p-8 md:p-12 text-white text-center shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl font-bold uppercase pointer-events-none">COMMIT</div>
+                <h2 class="text-3xl font-bold mb-6">คำสัญญาจากลูกผู้ชาย</h2>
+                <div class="space-y-4 mb-10">
+                    <div class="flex items-center gap-4 bg-blue-800 bg-opacity-40 p-4 rounded-xl text-left">
+                        <span class="text-2xl">🛡️</span>
+                        <span>สวมชุดป้องกันครบชุด (หมวกเต็มใบ, ถุงมือ, เสื้อการ์ด) ทุกครั้งที่ขี่ 100%</span>
+                    </div>
+                    <div class="flex items-center gap-4 bg-blue-800 bg-opacity-40 p-4 rounded-xl text-left">
+                        <span class="text-2xl">🎓</span>
+                        <span>รักษาเกรดเฉลี่ยไม่ให้ลดลง และส่งรายงานการเงินรายเดือนให้แม่ทราบ</span>
+                    </div>
+                    <div class="flex items-center gap-4 bg-blue-800 bg-opacity-40 p-4 rounded-xl text-left">
+                        <span class="text-2xl">🛑</span>
+                        <span>ขับขี่ตามกฎจราจร ไม่ประมาท และไม่ดัดแปลงตัวรถที่ผิดกฎหมาย</span>
+                    </div>
+                </div>
+                <p class="text-xl font-light italic opacity-90">
+                    "ให้รถคันนี้เป็นเครื่องมือในการสร้างวินัย และพาผมไปสู่อนาคตที่สดใสอย่างปลอดภัยนะครับแม่"
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 py-8 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 Project YZF-R3 Investment - จัดทำขึ้นเพื่อประกอบการตัดสินใจในครอบครัว</p>
+    </footer>
+
+    <script>
+        const ctxCost = document.getElementById('costComparisonChart').getContext('2d');
+        new Chart(ctxCost, {
+            type: 'bar',
+            data: {
+                labels: [['Cost of Renting', '(Sunk Cost)'], ['YZF-R3 Ownership', '(Asset Investment)']],
+                datasets: [{
+                    label: 'ยอดรวมจ่าย 2 ปีแรก (บาท)',
+                    data: [144000, 124800],
+                    backgroundColor: ['#F97316', '#2563EB'],
+                    borderRadius: 12,
+                    barThickness: 60
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { color: '#64748b' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#1e293b', font: { weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        const financialData = [{
+            x: ['ปีที่ 2', 'ปีที่ 3', 'ปีที่ 4', 'ปีที่ 5'],
+            y: [3700, 3700, 0, 0],
+            name: 'การสนับสนุนจากแม่',
+            type: 'scatter',
+            fill: 'tozeroy',
+            line: { color: '#F97316', width: 4 },
+            fillcolor: 'rgba(249, 115, 22, 0.2)'
+        }, {
+            x: ['ปีที่ 2', 'ปีที่ 3', 'ปีที่ 4', 'ปีที่ 5'],
+            y: [0, 0, 3700, 3700],
+            name: 'ความรับผิดชอบของลูก',
+            type: 'scatter',
+            fill: 'tonexty',
+            line: { color: '#2563EB', width: 4 },
+            fillcolor: 'rgba(37, 99, 235, 0.2)'
+        }];
+
+        const layout = {
+            title: { text: 'แผนการผ่อนชำระ (บาท/เดือน)', font: { family: 'Kanit', size: 18, color: '#1e293b' } },
+            margin: { l: 50, r: 20, t: 50, b: 50 },
+            hovermode: 'closest',
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            xaxis: { gridcolor: '#f1f5f9' },
+            yaxis: { gridcolor: '#f1f5f9' },
+            legend: { orientation: 'h', y: -0.2 }
+        };
+
+        Plotly.newPlot('financialShiftChart', financialData, layout, {responsive: true, displayModeBar: false});
+    </script>
+</body>
+</html>
